@@ -1,0 +1,124 @@
+{
+  "assumptions": {
+    "review_cost_per_alert": 5.0,
+    "review_minutes_per_alert": 5,
+    "amount_note": "Dataset amount units; no stated currency. Exposure, not confirmed loss."
+  },
+  "model": "Random Forest",
+  "threshold": 0.12,
+  "test": {
+    "frauds": 52,
+    "caught": 39,
+    "missed": 13,
+    "alerts": 50,
+    "false_alerts": 11,
+    "total_fraud_amount": 6168.88,
+    "caught_amount": 3796.48,
+    "missed_amount": 2372.4,
+    "cost_with_model": 2622.4,
+    "cost_doing_nothing": 6168.88,
+    "net_benefit": 3546.48,
+    "window_hours": 6.0,
+    "analyst_hours": 4.2,
+    "recall_95_range": [
+      0.627,
+      0.867
+    ],
+    "missed_amount_95_range": [
+      240.91,
+      5369.53
+    ],
+    "average_precision": 0.7736
+  },
+  "missed_fraud_validation": {
+    "missed_count": 10,
+    "missed_amount": 164.08,
+    "three_largest": [
+      108.51,
+      22.47,
+      17.39
+    ],
+    "share_of_three_largest": 0.904
+  },
+  "missed_fraud_test": {
+    "missed_count": 13,
+    "missed_amount": 2372.4,
+    "three_largest": [
+      1096.99,
+      634.3,
+      357.95
+    ],
+    "share_of_three_largest": 0.881
+  },
+  "naive_bayes_check": {
+    "validation_average_precision": 0.0496,
+    "random_guess_average_precision": 0.0013,
+    "share_of_scores_exactly_0_or_1": 0.016
+  },
+  "validation_average_precision": {
+    "Logistic Regression": 0.8397,
+    "Random Forest": 0.8737
+  },
+  "sensitivity": [
+    {
+      "review_cost": 1,
+      "model": "Logistic Regression",
+      "threshold": 0.98,
+      "validation_cost": 278.55
+    },
+    {
+      "review_cost": 1,
+      "model": "Random Forest",
+      "threshold": 0.12,
+      "validation_cost": 215.08
+    },
+    {
+      "review_cost": 5,
+      "model": "Logistic Regression",
+      "threshold": 0.98,
+      "validation_cost": 746.55
+    },
+    {
+      "review_cost": 5,
+      "model": "Random Forest",
+      "threshold": 0.12,
+      "validation_cost": 419.08
+    },
+    {
+      "review_cost": 10,
+      "model": "Logistic Regression",
+      "threshold": 0.98,
+      "validation_cost": 1331.55
+    },
+    {
+      "review_cost": 10,
+      "model": "Random Forest",
+      "threshold": 0.12,
+      "validation_cost": 674.08
+    },
+    {
+      "review_cost": 25,
+      "model": "Logistic Regression",
+      "threshold": 0.99,
+      "validation_cost": 2898.81
+    },
+    {
+      "review_cost": 25,
+      "model": "Random Forest",
+      "threshold": 0.12,
+      "validation_cost": 1439.08
+    },
+    {
+      "review_cost": 50,
+      "model": "Logistic Regression",
+      "threshold": 0.99,
+      "validation_cost": 5398.81
+    },
+    {
+      "review_cost": 50,
+      "model": "Random Forest",
+      "threshold": 0.28,
+      "validation_cost": 2603.56
+    }
+  ]
+}

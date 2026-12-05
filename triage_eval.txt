@@ -1,0 +1,88 @@
+
+===== PAYGUARD TRIAGE EVALUATION =====
+Human-labelled complaints: 60
+Successfully evaluated complaints: 60
+Routing Accuracy: 61.67%
+Human Review Recall: 95.45%
+Human Review Precision: 76.36%
+
+Human Review Confusion Matrix:
+True Positives: 42
+False Negatives: 2
+False Positives: 13
+True Negatives: 3
+
+===== CATEGORY-WISE ROUTING RESULTS =====
+                         complaints  accuracy
+expected_category_clean                      
+account access                    6  0.500000
+billing refunds                  26  0.384615
+fraud security                   13  0.769231
+general support                  15  0.933333
+
+===== INCORRECTLY ROUTED COMPLAINTS =====
+ complaint_id         category expected_category
+     19054436 account_services   Billing refunds
+     18880042  loans_mortgages   Billing refunds
+     18532178  debt_collection   Billing refunds
+     18414274  loans_mortgages   Billing refunds
+     19578172 credit_reporting   fraud security 
+     19356600  loans_mortgages   Billing refunds
+     18490959  loans_mortgages   Billing refunds
+     18933697  debt_collection   Billing refunds
+     18988205  debt_collection   fraud security 
+     19268711  debt_collection   Billing refunds
+     18451925  loans_mortgages   Billing refunds
+     18451962   fraud_security    Account access
+     18661660  loans_mortgages   Billing refunds
+     18503912 payments_billing    Account access
+     19115407 credit_reporting   fraud security 
+     19044098  loans_mortgages   Billing refunds
+     18714874  debt_collection   Billing refunds
+     18716952  loans_mortgages   Billing refunds
+     19793773  loans_mortgages    Account access
+     18996128 credit_reporting   Billing refunds
+     19127741  debt_collection   Billing refunds
+     18437785 account_services   general support
+     18975513  loans_mortgages   Billing refunds
+
+===== MISSED HUMAN REVIEW CASES =====
+ complaint_id        category urgency  requires_human
+     19340276 loans_mortgages  medium           False
+     18920084 debt_collection    high           False
+
+===== HUMAN REVIEW BASELINES =====
+             approach   caught precision  flagged
+      Flag everything 44 of 44     73.3% 60 of 60
+    Keyword list only 16 of 44     84.2% 19 of 60
+             LLM only 42 of 44     76.4% 55 of 60
+LLM + rules (current) 42 of 44     76.4% 55 of 60
+
+Review recall 95% range: 85% to 99%
+Routing accuracy 95% range: 49% to 73%
+Always guessing 'billing refunds': 43.33% routing accuracy
+
+Model category (columns: label) for the labelled complaints:
+expected_category_clean  account access  billing refunds  fraud security  general support
+category                                                                                 
+account_services                      3                1               0                1
+credit_reporting                      0                1               2                5
+debt_collection                       0                5               1                5
+fraud_security                        1                0              10                0
+loans_mortgages                       1                9               0                4
+payments_billing                      1               10               0                0
+
+===== KEYWORD MATCHES (helpful / unnecessary) =====
+unauthorized: 5 / 0
+identity theft: 2 / 0
+lawsuit: 2 / 0
+attorney: 3 / 0
+police: 1 / 0
+regulator: 0 / 1
+scam: 2 / 1
+fraud: 8 / 1
+
+Measured tokens per complaint: 643 in, 392 out
+API cost for 50,000 complaints: $8.29
+
+Detailed evaluation saved to: C:\Users\user\Downloads\PayGuard full project\data\triage_evaluation_details.csv
